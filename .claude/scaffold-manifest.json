@@ -1,9 +1,4 @@
 {
-  "mode": "packages",
-  "release": "2.7.0",
-  "source": "electron",
-  "project_type": "single",
-  "scaffold_release": "2.7.0",
   "files": [
     ".gitattributes",
     ".gitignore",

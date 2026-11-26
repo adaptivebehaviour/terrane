@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "terrane",
+  "description": "terrane Electron desktop application",
+  "kind": "manifesto",
+  "lifecycle": {
+    "stage": "develop"
+  },
+  "version": "0.0.0",
+  "locations": {
+    "github": "adaptivebehaviour/terrane",
+    "drive": "projects/terrane"
+  },
+  "manifesto": {
+    "project_type": "single",
+    "source": "electron",
+    "release": "2.7.0",
+    "scaffold_release": "2.7.0",
+    "mode": "packages"
+  }
+}
