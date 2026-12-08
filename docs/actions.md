@@ -1,0 +1,3 @@
+| Timestamp | Stage | Name | Substage | Version | Action |
+|---|---|---|---|---|---|
+| 2026-12-09 01:00 UTC – 2026-12-08 21:58 UTC | develop | manifesto-2.11.0 | | 0.0.1 | Updated terrane from manifesto 2.7.0 to 2.11.0 with `update-project`: tagged `pre-manifesto-2.11.0`, compared the scaffolds (no conflicts), trialled the upgrade (type check and electron-vite build passed), replaced the vendored artefacts, promoted the new lockfile, `CLAUDE.md` and the `create-component` skill, and set `project.json` to 2.11.0. Drew installed the dependencies on Windows. Created `CHANGELOG.md` and set terrane's version to 0.0.1. |
