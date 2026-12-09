@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "name": "terrane",
   "description": "terrane Electron desktop application",
   "kind": "manifesto",
@@ -8,8 +8,7 @@
   },
   "version": "0.0.1",
   "locations": {
-    "github": "adaptivebehaviour/terrane",
-    "drive": "projects/terrane"
+    "manifesto": "github:adaptivebehaviour/terrane"
   },
   "manifesto": {
     "project_type": "single",
