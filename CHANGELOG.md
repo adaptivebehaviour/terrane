@@ -14,6 +14,7 @@ All notable changes to terrane are recorded here, following [Keep a Changelog](h
 ### Fixed
 
 - In the node list, the splitter between the unlinked and linked nodes no longer jumps back when it is dragged up over the unlinked nodes.
+- `install.cmd` is replaced with manifesto's own: it now also runs its second command, which downloads Electron when `npm install` leaves it out, and it shows an error when a step fails.
 
 ### Added
 
