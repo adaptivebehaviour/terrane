@@ -4,6 +4,21 @@ All notable changes to terrane are recorded here, following [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-25
+
+### Changed
+
+- Updated to manifesto 4.0.1 (from 2.11.0): the vendored framework packages in `vendor/`, the lockfile, the `create-component` skill and `CLAUDE.md`. The `game` collection takes the place of `scenes-records`.
+- The toolbar, dialogs, search box, node list, right-click menu, splitters and error message have the look of manifesto's `ui` collection. Labels, layout and behaviour are the same, and the nodes and links on the canvas look as they did.
+
+### Fixed
+
+- In the node list, the splitter between the unlinked and linked nodes no longer jumps back when it is dragged up over the unlinked nodes.
+
+### Added
+
+- The `create-game` skill that ships with manifesto, in `.claude/skills/create-game/`.
+
 ## [0.0.1] - 2026-12-08
 
 ### Changed
