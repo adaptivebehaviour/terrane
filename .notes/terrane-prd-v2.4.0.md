@@ -39,7 +39,7 @@ An application that allows users to create a network of files, information and i
 
 ## 5. Platform and Stack
 - Electron desktop application with a React renderer.
-- Scaffolded from manifesto release 2.2.0; the framework is kept in the project's `vendor/` folder.
+- Scaffolded from manifesto release 2.2.0 and updated to release 4.0.1; the framework is kept in the project's `vendor/` folder.
 - The canvas and the link displays are built from scratch (HTML and SVG), without a third-party graph or canvas library.
 
 ## 6. Workspace
