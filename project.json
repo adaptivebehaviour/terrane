@@ -10,8 +10,8 @@
   "manifesto": {
     "project_type": "single",
     "source": "electron",
-    "release": "2.11.0",
-    "scaffold_release": "2.11.0",
+    "release": "4.0.1",
+    "scaffold_release": "4.0.1",
     "mode": "packages"
   }
 }

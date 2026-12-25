@@ -10,7 +10,7 @@ const bundled = [
   '@adaptivebehaviour/desktop',
   '@adaptivebehaviour/manifesto',
   '@adaptivebehaviour/scenes',
-  '@adaptivebehaviour/scenes-records',
+  '@adaptivebehaviour/game',
   '@adaptivebehaviour/ui',
   'terrane-collection',
 ];
