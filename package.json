@@ -1,6 +1,6 @@
 {
   "name": "terrane",
-  "version": "0.0.0",
+  "version": "0.0.2",
   "description": "terrane Electron desktop application",
   "license": "UNLICENSED",
   "private": true,
@@ -15,12 +15,12 @@
     "dist": "electron-vite build && electron-builder"
   },
   "dependencies": {
-    "@adaptivebehaviour/data": "file:vendor/adaptivebehaviour-data-2.11.0.tgz",
-    "@adaptivebehaviour/desktop": "file:vendor/adaptivebehaviour-desktop-2.11.0.tgz",
-    "@adaptivebehaviour/manifesto": "file:vendor/adaptivebehaviour-manifesto-2.11.0.tgz",
-    "@adaptivebehaviour/scenes": "file:vendor/adaptivebehaviour-scenes-2.11.0.tgz",
-    "@adaptivebehaviour/scenes-records": "file:vendor/adaptivebehaviour-scenes-records-2.11.0.tgz",
-    "@adaptivebehaviour/ui": "file:vendor/adaptivebehaviour-ui-2.11.0.tgz",
+    "@adaptivebehaviour/data": "file:vendor/adaptivebehaviour-data-4.0.1.tgz",
+    "@adaptivebehaviour/desktop": "file:vendor/adaptivebehaviour-desktop-4.0.1.tgz",
+    "@adaptivebehaviour/game": "file:vendor/adaptivebehaviour-game-4.0.1.tgz",
+    "@adaptivebehaviour/manifesto": "file:vendor/adaptivebehaviour-manifesto-4.0.1.tgz",
+    "@adaptivebehaviour/scenes": "file:vendor/adaptivebehaviour-scenes-4.0.1.tgz",
+    "@adaptivebehaviour/ui": "file:vendor/adaptivebehaviour-ui-4.0.1.tgz",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "terrane-collection": "*"

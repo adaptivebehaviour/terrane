@@ -3,15 +3,15 @@
   "name": "terrane",
   "description": "terrane Electron desktop application",
   "kind": "manifesto",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "locations": {
     "manifesto": "github:adaptivebehaviour/terrane"
   },
   "manifesto": {
     "project_type": "single",
     "source": "electron",
-    "release": "2.11.0",
-    "scaffold_release": "2.11.0",
+    "release": "4.0.1",
+    "scaffold_release": "4.0.1",
     "mode": "packages"
   }
 }

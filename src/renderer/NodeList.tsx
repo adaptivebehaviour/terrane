@@ -3,6 +3,7 @@ import { handlerFor, isFileNode } from './handlers';
 import { displayLines } from './handlers/display';
 import { imageHandler, showsImage, useNodeImage } from './handlers/image';
 import { SplitView } from './SplitView';
+import { textField } from './styling';
 
 /** A node's displayed text (its display lines) on one line: line breaks become spaces. */
 export const displayText = (node: NodeRecord) => displayLines(node).join(' ').replace(/\r?\n/g, ' ');
@@ -37,7 +38,7 @@ export function NodeList({ nodes, linked, onOpenNode, onNodeMenu }: NodeListProp
         data-testid="node-search"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
-        className="m-1 min-w-0 rounded border border-slate-300 px-2 py-1 text-sm"
+        className={`${textField} m-1 min-w-0`}
       />
       <SplitView
         direction="column"
@@ -64,7 +65,7 @@ function NodeEntry({ node, onOpenNode, onNodeMenu }: { node: NodeRecord; onOpenN
       data-testid="node-entry"
       data-node-id={node.id}
       data-expanded={expanded}
-      className="flex cursor-default items-start gap-1 border-b border-slate-100 px-1 py-0.5 text-sm hover:bg-slate-50"
+      className="flex cursor-default items-start gap-1 border-b border-[var(--ink-100)] px-1 py-0.5 text-sm hover:bg-[var(--ink-100)]"
       onDoubleClick={() => onOpenNode(node)}
       onContextMenu={(event) => {
         event.preventDefault();
@@ -76,7 +77,7 @@ function NodeEntry({ node, onOpenNode, onNodeMenu }: { node: NodeRecord; onOpenN
         aria-label={expanded ? 'Collapse' : 'Expand'}
         aria-expanded={expanded}
         data-testid="node-entry-toggle"
-        className="w-4 shrink-0 text-slate-500"
+        className="w-4 shrink-0 text-[var(--text-tertiary)]"
         onClick={() => setExpanded(!expanded)}
         onDoubleClick={(event) => event.stopPropagation()}
       >

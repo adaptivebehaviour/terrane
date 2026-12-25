@@ -121,7 +121,7 @@ export function App() {
           onCancel={() => setNewWorkspaceLocation(null)}
         />
       )}
-      {error && <p role="alert" data-testid="error" className="m-4 rounded bg-red-50 p-3 text-red-800">{error}</p>}
+      {error && <p role="alert" data-testid="error" className="m-4 rounded-[var(--radius-md)] bg-[var(--danger-50)] p-3 text-[var(--danger-700)]">{error}</p>}
       <SplitView
         direction="row"
         initialFirst={0.1}

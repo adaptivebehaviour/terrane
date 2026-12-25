@@ -27,14 +27,14 @@
       "@adaptivebehaviour/desktop/src/*": [
         "./node_modules/@adaptivebehaviour/desktop/src/*"
       ],
+      "@adaptivebehaviour/game/src/*": [
+        "./node_modules/@adaptivebehaviour/game/src/*"
+      ],
       "@adaptivebehaviour/manifesto/src/*": [
         "./node_modules/@adaptivebehaviour/manifesto/src/*"
       ],
       "@adaptivebehaviour/scenes/src/*": [
         "./node_modules/@adaptivebehaviour/scenes/src/*"
-      ],
-      "@adaptivebehaviour/scenes-records/src/*": [
-        "./node_modules/@adaptivebehaviour/scenes-records/src/*"
       ],
       "@adaptivebehaviour/ui/src/*": [
         "./node_modules/@adaptivebehaviour/ui/src/*"

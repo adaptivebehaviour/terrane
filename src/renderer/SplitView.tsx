@@ -32,9 +32,16 @@ export function SplitView({ first, second, initialFirst, direction, fitFirst = f
   useLayoutEffect(() => {
     if (!fitFirst) return;
     const content = () => firstArea.current!.firstElementChild as HTMLElement | null;
+    // What the current size was fitted to. Dragging the splitter back over the content brings in a scrollbar, which narrows
+    // the content (and so calls the observer) without changing what there is to fit: that must not undo the drag.
+    let fitted: string | undefined;
     const fit = () => {
       const element = content();
-      setFirstSize(element ? (row ? element.offsetWidth : element.offsetHeight) : 0);
+      const size = element ? (row ? element.offsetWidth : element.offsetHeight) : 0;
+      const key = [size, container.current!.clientWidth, container.current!.clientHeight].join();
+      if (key === fitted) return;
+      fitted = key;
+      setFirstSize(size);
     };
     fit();
     const observer = new ResizeObserver(fit);
@@ -60,7 +67,7 @@ export function SplitView({ first, second, initialFirst, direction, fitFirst = f
         role="separator"
         aria-orientation={row ? 'vertical' : 'horizontal'}
         data-testid="splitter"
-        className={`shrink-0 touch-none bg-slate-200 hover:bg-slate-400 ${row ? 'w-1 cursor-col-resize' : 'h-1 cursor-row-resize'}`}
+        className={`shrink-0 touch-none bg-[var(--border-default)] hover:bg-[var(--border-strong)] ${row ? 'w-1 cursor-col-resize' : 'h-1 cursor-row-resize'}`}
         onPointerDown={(event) => {
           event.preventDefault();
           event.currentTarget.setPointerCapture(event.pointerId);
