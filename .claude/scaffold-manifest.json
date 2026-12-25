@@ -1,7 +1,14 @@
 {
   "files": [
     ".claude/skills/create-component/SKILL.md",
+    ".claude/skills/create-component/factory.md",
     ".claude/skills/create-component/manifesto-concepts.md",
+    ".claude/skills/create-component/new-component.md",
+    ".claude/skills/create-game/SKILL.md",
+    ".claude/skills/create-game/check-layout.mjs",
+    ".claude/skills/create-game/example.md",
+    ".claude/skills/create-game/layout-reference.md",
+    ".claude/skills/create-game/manifesto-concepts.md",
     ".gitattributes",
     ".gitignore",
     ".vscode/launch.json",
