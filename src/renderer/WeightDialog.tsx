@@ -40,21 +40,21 @@ export function WeightDialog({ weight, onClose }: WeightDialogProps) {
       onPointerDown={pressOff}
       onClose={() => onClose(cancelled.current ? weight : value)}
       data-testid="weight-dialog"
-      className="m-auto w-80 rounded p-4 shadow-lg backdrop:bg-black/30"
+      className="dialog fixed m-auto w-80 backdrop:bg-[var(--overlay-scrim)]"
     >
       <div className="flex flex-col items-center gap-4">
         <output data-testid="weight-value">{Math.round(value)}</output>
-        <input type="range" min={1} max={10} step="any" aria-label="Weight" data-testid="weight-slider" value={value} onChange={(event) => setValue(Number(event.target.value))} className="w-48" />
+        <input type="range" min={1} max={10} step="any" aria-label="Weight" data-testid="weight-slider" value={value} onChange={(event) => setValue(Number(event.target.value))} className="w-48 accent-[var(--ink-900)]" />
         <div className="flex gap-2">
           <button
             type="button"
             data-testid="weight-cancel"
-            className="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100"
+            className="button button-ghost button-md"
             onClick={cancel}
           >
             Cancel
           </button>
-          <button type="button" data-testid="weight-save" className="rounded bg-slate-900 px-3 py-1.5 text-white" onClick={() => dialog.current?.close()}>
+          <button type="button" data-testid="weight-save" className="button button-primary button-md" onClick={() => dialog.current?.close()}>
             Save
           </button>
         </div>

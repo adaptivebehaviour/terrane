@@ -39,14 +39,14 @@ export function NodeMenu({ source, nodes, linked, links, x, y, onHover, onSelect
       }}
       onContextMenu={(event) => event.preventDefault()}
     >
-      <ul role="menu" data-testid="node-menu" className="fixed max-h-80 overflow-auto rounded border border-slate-300 bg-white py-1 text-sm shadow-lg" style={{ left: x, top: y }} onPointerLeave={() => onHover(undefined)}>
+      <ul role="menu" data-testid="node-menu" className="dropdown-menu-content fixed max-h-80 min-w-0 overflow-auto" style={{ left: x, top: y }} onPointerLeave={() => onHover(undefined)}>
         {ordered.map((node) => (
           <li
             key={node.id}
             role="menuitem"
             data-testid="node-menu-item"
             data-node-id={node.id}
-            className="cursor-pointer whitespace-pre px-3 py-0.5 hover:bg-slate-100"
+            className="dropdown-menu-item h-7 whitespace-pre text-sm hover:bg-[var(--ink-100)]"
             onPointerEnter={() => onHover(node.id)}
             onClick={() => onSelect(node.id)}
           >

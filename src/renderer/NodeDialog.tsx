@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { isFileNode } from './handlers';
+import { checkbox, textField } from './styling';
 
 const FIELDS: { field: DisplayField; label: string; rows: number }[] = [
   { field: 'title', label: 'Title', rows: 1 },
@@ -67,7 +68,7 @@ export function NodeDialog({ node, onSubmit, onCancel }: NodeDialogProps) {
 
   return (
     <>
-      <dialog ref={dialog} onClose={onClose} data-testid="node-dialog" className="m-auto w-96 rounded p-4 shadow-lg backdrop:bg-black/30">
+      <dialog ref={dialog} onClose={onClose} data-testid="node-dialog" className="dialog fixed m-auto w-[28rem] backdrop:bg-[var(--overlay-scrim)]">
         <form
           className="flex flex-col gap-3"
           onSubmit={(event) => {
@@ -78,17 +79,20 @@ export function NodeDialog({ node, onSubmit, onCancel }: NodeDialogProps) {
           }}
         >
           {FIELDS.map(({ field, label, rows }) => (
-            <div key={field} className="flex flex-col gap-1 text-sm">
+            <div key={field} className="field">
               <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   aria-label={`Show ${label.toLowerCase()}`}
                   data-testid={`show-${field}`}
+                  className={checkbox}
                   checked={ticked[field]}
                   disabled={text[field] === ''}
                   onChange={(event) => setTicked((current) => ({ ...current, [field]: event.target.checked }))}
                 />
-                <label htmlFor={`node-${field}`}>{label}</label>
+                <label htmlFor={`node-${field}`} className="field-label">
+                  {label}
+                </label>
               </div>
               <textarea
                 id={`node-${field}`}
@@ -97,31 +101,31 @@ export function NodeDialog({ node, onSubmit, onCancel }: NodeDialogProps) {
                 rows={rows}
                 value={text[field]}
                 onChange={(event) => setText((current) => ({ ...current, [field]: event.target.value }))}
-                className="resize-none rounded border border-slate-300 px-2 py-1"
+                className={`${textField} resize-none`}
               />
             </div>
           ))}
           <div className="flex flex-col gap-1 text-sm">
             <div className="flex items-center gap-3">
-              <button type="button" data-testid="node-file" className="rounded border border-slate-300 px-3 py-1.5 hover:bg-slate-100" onClick={() => void chooseFile()}>
+              <button type="button" data-testid="node-file" className="button button-secondary button-md" onClick={() => void chooseFile()}>
                 File
               </button>
               <label className="flex items-center gap-2">
-                <input type="checkbox" data-testid="node-copy" checked={copy} disabled={copyLocked} onChange={(event) => setCopy(event.target.checked)} />
+                <input type="checkbox" data-testid="node-copy" className={checkbox} checked={copy} disabled={copyLocked} onChange={(event) => setCopy(event.target.checked)} />
                 Copy into workspace
               </label>
             </div>
             {file && (
-              <span data-testid="node-path" className="break-all text-slate-600">
+              <span data-testid="node-path" className="break-all text-[var(--text-tertiary)]">
                 {file.path}
               </span>
             )}
           </div>
-          <div className="flex justify-end gap-2">
-            <button type="button" className="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" onClick={onCancel}>
+          <div className="dialog-footer">
+            <button type="button" className="button button-ghost button-md" onClick={onCancel}>
               Cancel
             </button>
-            <button type="submit" data-testid="node-submit" disabled={display.length === 0} className="rounded bg-slate-900 px-3 py-1.5 text-white disabled:opacity-40">
+            <button type="submit" data-testid="node-submit" disabled={display.length === 0} className="button button-primary button-md">
               {editing ? 'Save' : 'Create'}
             </button>
           </div>
@@ -149,13 +153,13 @@ function KeepCopyDialog({ onAnswer, onCancel }: { onAnswer: (keep: boolean) => v
   }, []);
 
   return (
-    <dialog ref={dialog} onClose={onCancel} data-testid="keep-copy-dialog" className="m-auto w-80 rounded p-4 shadow-lg backdrop:bg-black/30">
-      <p className="text-sm">Keep the copy of the previous file in the workspace?</p>
-      <div className="mt-3 flex justify-end gap-2">
-        <button type="button" data-testid="delete-copy" className="rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100" onClick={() => onAnswer(false)}>
+    <dialog ref={dialog} onClose={onCancel} data-testid="keep-copy-dialog" className="dialog fixed m-auto w-96 backdrop:bg-[var(--overlay-scrim)]">
+      <p className="dialog-description">Keep the copy of the previous file in the workspace?</p>
+      <div className="dialog-footer">
+        <button type="button" data-testid="delete-copy" className="button button-ghost button-md" onClick={() => onAnswer(false)}>
           Remove
         </button>
-        <button type="button" data-testid="keep-copy" className="rounded bg-slate-900 px-3 py-1.5 text-white" onClick={() => onAnswer(true)}>
+        <button type="button" data-testid="keep-copy" className="button button-primary button-md" onClick={() => onAnswer(true)}>
           Keep
         </button>
       </div>

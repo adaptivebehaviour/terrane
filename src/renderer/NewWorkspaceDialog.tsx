@@ -45,48 +45,51 @@ export function NewWorkspaceDialog({ initialLocation, onChooseLocation, onCreate
   };
 
   return (
-    <div className="fixed inset-0 z-10 flex items-center justify-center bg-black/30">
+    <div className="overlay">
       <form
         role="dialog"
         aria-modal="true"
         aria-labelledby="new-workspace-title"
         onSubmit={(event) => void submit(event)}
         onKeyDown={(event) => event.key === 'Escape' && !busy && onCancel()}
-        className="w-[28rem] rounded bg-white p-4 shadow-lg"
+        className="dialog w-[28rem]"
       >
-        <h2 id="new-workspace-title" className="mb-3 text-base font-semibold">
+        <h2 id="new-workspace-title" className="dialog-title">
           New workspace
         </h2>
-        <label className="mb-1 block text-sm" htmlFor="new-workspace-name">
-          Name
-        </label>
-        <input
-          id="new-workspace-name"
-          ref={input}
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-            setFailure('');
-          }}
-          aria-invalid={name !== '' && problem !== null}
-          className="w-full rounded border border-gray-400 px-2 py-1"
-        />
-        <p className="mt-1 min-h-5 text-sm text-red-700" role="alert">
-          {failure || (name !== '' && problem ? problem : '')}
-        </p>
-        <div className="mt-2 flex items-center gap-2 text-sm">
-          <button type="button" disabled={busy} onClick={() => void chooseLocation()} className="rounded border border-gray-400 px-3 py-1 hover:bg-gray-100 disabled:opacity-40">
+        <div className="field">
+          <label className="field-label" htmlFor="new-workspace-name">
+            Name
+          </label>
+          <div className={name !== '' && problem !== null ? 'input is-error' : 'input'}>
+            <input
+              id="new-workspace-name"
+              ref={input}
+              value={name}
+              onChange={(event) => {
+                setName(event.target.value);
+                setFailure('');
+              }}
+              aria-invalid={name !== '' && problem !== null}
+            />
+          </div>
+          <p className="field-hint is-error min-h-5" role="alert">
+            {failure || (name !== '' && problem ? problem : '')}
+          </p>
+        </div>
+        <div className="flex items-center gap-2 text-sm">
+          <button type="button" disabled={busy} onClick={() => void chooseLocation()} className="button button-secondary button-md">
             Location
           </button>
           <span className="min-w-0 flex-1 truncate" title={location} data-testid="workspace-location">
             {location}
           </span>
         </div>
-        <div className="mt-4 flex justify-end gap-2">
-          <button type="button" disabled={busy} onClick={onCancel} className="rounded px-3 py-1 hover:bg-gray-200 disabled:opacity-40">
+        <div className="dialog-footer">
+          <button type="button" disabled={busy} onClick={onCancel} className="button button-ghost button-md">
             Cancel
           </button>
-          <button type="submit" disabled={problem !== null || busy} className="rounded bg-blue-600 px-3 py-1 text-white disabled:opacity-40">
+          <button type="submit" disabled={problem !== null || busy} className="button button-primary button-md">
             Create
           </button>
         </div>

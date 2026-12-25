@@ -60,7 +60,7 @@ export function SplitView({ first, second, initialFirst, direction, fitFirst = f
         role="separator"
         aria-orientation={row ? 'vertical' : 'horizontal'}
         data-testid="splitter"
-        className={`shrink-0 touch-none bg-slate-200 hover:bg-slate-400 ${row ? 'w-1 cursor-col-resize' : 'h-1 cursor-row-resize'}`}
+        className={`shrink-0 touch-none bg-[var(--border-default)] hover:bg-[var(--border-strong)] ${row ? 'w-1 cursor-col-resize' : 'h-1 cursor-row-resize'}`}
         onPointerDown={(event) => {
           event.preventDefault();
           event.currentTarget.setPointerCapture(event.pointerId);
